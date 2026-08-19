@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results - Student Leaver Report</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: #f0f2f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        .header h1 { color: #333; }
+        .header p { color: #666; margin-top: 5px; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #4472C4;
+        }
+        .stat-number.danger { color: #e74c3c; }
+        .stat-number.success { color: #27ae60; }
+        .stat-number.warning { color: #f39c12; }
+        .stat-label { color: #666; margin-top: 5px; font-size: 13px; }
+        
+        .actions {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 25px 0;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        .btn-primary { background: #4472C4; color: white; }
+        .btn-primary:hover { background: #2B5EA7; transform: translateY(-2px); }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-success:hover { background: #219A52; transform: translateY(-2px); }
+        .btn-info { background: #17a2b8; color: white; }
+        .btn-info:hover { background: #138496; transform: translateY(-2px); }
+        
+        .preview-section, .program-section {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin: 25px 0;
+            overflow-x: auto;
+        }
+        .preview-section h3, .program-section h3 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #4472C4;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        tr:hover { background: #f8f9fa; }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-danger { background: #fee; color: #c00; }
+        .badge-success { background: #efe; color: #0a0; }
+        .badge-info { background: #e7f3fe; color: #0066cc; }
+        
+        .program-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .program-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #4472C4;
+        }
+        .program-item .name { font-weight: 600; color: #333; }
+        .program-item .count { color: #666; font-size: 14px; }
+        
+        .back-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #4472C4;
+            text-decoration: none;
+        }
+        .back-link:hover { text-decoration: underline; }
+        
+        .status-message {
+            margin-top: 20px;
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Student Leaver Report</h1>
+            <p>Students who did not register for the current semester</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.total_all_students }}</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number success">{{ stats.total_registered }}</div>
+                <div class="stat-label">Registered</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number danger">{{ stats.total_leavers }}</div>
+                <div class="stat-label">Left Institution</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number warning">{{ stats.registration_rate }}</div>
+                <div class="stat-label">Registration Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.programs }}</div>
+                <div class="stat-label">Programs</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">{{ stats.years }}</div>
+                <div class="stat-label">Years</div>
+            </div>
+        </div>
+        
+        <div class="actions">
+            <a href="/download/{{ output_filename }}" class="btn btn-success">⬇ Download Excel Report</a>
+            <a href="/download/{{ csv_filename }}" class="btn btn-info">⬇ Download CSV</a>
+            <a href="/" class="btn btn-primary">🏠 Upload Again</a>
+        </div>
+        
+        {% if program_breakdown %}
+        <div class="program-section">
+            <h3>📚 Breakdown by Program</h3>
+            <div class="program-list">
+                {% for prog in program_breakdown %}
+                <div class="program-item">
+                    <div class="name">{{ prog.program_name }}</div>
+                    <div class="count">{{ prog.count }} students left</div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="preview-section">
+            <h3>👤 Students Who Left ({{ total_leavers }})</h3>
+            {% if total_leavers > 0 %}
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>ID Number</th>
+                            <th>Full Name</th>
+                            <th>Program</th>
+                            <th>Year</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for student in preview %}
+                        <tr>
+                            <td>{{ loop.index }}</td>
+                            <td><strong>{{ student.original_id }}</strong></td>
+                            <td>{{ student.fullname }}</td>
+                            <td><span class="badge badge-info">{{ student.program_name[:30] }}{% if student.program_name|length > 30 %}...{% endif %}</span></td>
+                            <td>{{ student.year }}</td>
+                            <td><span class="badge badge-danger">Left</span></td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <div class="status-message">
+                    Showing {{ preview|length }} of {{ total_leavers }} students who left the institution.
+                </div>
+            {% else %}
+                <div style="text-align: center; padding: 40px;">
+                    <h2 style="color: #27ae60;">🎉 All students registered!</h2>
+                    <p style="color: #666;">No students were found who left the institution.</p>
+                </div>
+            {% endif %}
+        </div>
+        
+        <a href="/" class="back-link">← Back to Home</a>
+    </div>
+</body>
+</html>

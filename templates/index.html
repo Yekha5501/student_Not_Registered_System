@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Leaver Identification System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            max-width: 800px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #667eea;
+        }
+        .info-box ol {
+            margin-left: 20px;
+            color: #555;
+        }
+        .info-box li {
+            margin: 8px 0;
+        }
+        .upload-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 2px dashed #dee2e6;
+        }
+        .upload-section h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .upload-section small {
+            color: #666;
+            display: block;
+            margin-bottom: 15px;
+        }
+        input[type="file"] {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+        }
+        input[type="file"]:hover {
+            border-color: #667eea;
+        }
+        .btn {
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+        .flash-messages {
+            margin: 15px 0;
+        }
+        .flash-error {
+            background: #fee;
+            color: #c00;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #c00;
+        }
+        .flash-success {
+            background: #efe;
+            color: #0a0;
+            padding: 12px;
+            border-radius: 8px;
+            border-left: 4px solid #0a0;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 14px;
+        }
+        .note {
+            background: #fff3cd;
+            padding: 10px 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+            font-size: 14px;
+            color: #856404;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎓 Student Leaver Identification</h1>
+        <p class="subtitle">Find students who graduated or withdrew</p>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages">
+                    {% for category, message in messages %}
+                        <div class="flash-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+        
+        <div class="info-box">
+            <h3>📌 How it works</h3>
+            <ol>
+                <li>Upload the <strong>Registered Students</strong> Excel file</li>
+                <li>Upload the <strong>All Students</strong> CSV file (master list)</li>
+                <li>System will identify students who didn't register</li>
+            </ol>
+        </div>
+        
+        <div class="note">
+            💡 <strong>Note:</strong> The system automatically handles IDs with slashes, spaces, or special characters (e.g., CCM/251837 → CCM251837)
+        </div>
+        
+        <form method="POST" action="/process" enctype="multipart/form-data">
+            <div class="upload-section">
+                <h3>📊 Registered Students (Excel)</h3>
+                <small>Format: ID Number in Column C, Name in Column B</small>
+                <input type="file" name="registered_file" accept=".xlsx,.xls" required>
+            </div>
+            
+            <div class="upload-section">
+                <h3>📋 All Students (CSV)</h3>
+                <small>Format: ID Number, fullname columns</small>
+                <input type="file" name="all_students_file" accept=".csv" required>
+            </div>
+            
+            <button type="submit" class="btn">🔍 Find Students Who Left</button>
+        </form>
+        
+        <div class="footer">
+            <p>Automatically cleans IDs: removes slashes, spaces, and special characters</p>
+        </div>
+    </div>
+</body>
+</html>
